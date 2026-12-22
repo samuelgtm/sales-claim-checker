@@ -1,26 +1,21 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Sales Claim Checker · Four drafts need four different actions. One tick later, access expires. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Sales Claim Checker · Trace an edited source to the sales copy that depends on it.">
 </picture></h1>
 
-[**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/editor/source.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](sales_content_review/route.py)
+**Find which drafts become unsafe when a source changes.** A revised offer can affect a campaign headline, a proposal and a seller’s follow-up differently. Trace every registered use of the claim before the next send.
 
-**Four drafts need four different actions. One tick later, access expires.**
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Source format](examples/editor/source.json) &nbsp; · &nbsp; [Review rules](sales_content_review/route.py)
 
-Approval now expires after 14 days instead of 30. A reviewer instruction moved without changing, while a trial extension disappeared. A blanket rewrite would waste time and still leave the unsupported promise in circulation.
-
-## Run the example
-
-Open a terminal at the root of the extracted folder. Use Python 3.12. The fictional example runs locally without installing packages or connecting an account.
-
-~~~sh
-python -I -B -S try_case.py
-python -I -B -S try_case.py --json
-~~~
-
-The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open [Review.html](Review.html) locally to make your own call and compare the outcomes.
+| Editorial review before a send | What to expect |
+| --- | --- |
+| **Bring** | A source edition, a change record, the claims and drafts linked to them, and the review time. |
+| **Read** | An editorial queue that distinguishes a comparison, a reference repair, a rewrite and a withheld draft. |
+| **Sales enablement editor** | Block unsupported copy first. Recheck evidence and usage rights before a reviewer clears a revised draft. |
 
 ## What can a rep still say after a policy change?
+
+In the fictional revision, a shorter approval window and a removed trial exception put four drafts on different paths. Approval now lasts 14 days instead of 30. One instruction simply moved.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/decision-small.svg">
@@ -34,13 +29,53 @@ The first command checks each saved outcome. The second prints the evidence behi
 
 Compare the [claim decisions](examples/editor/delta.json) with the independent source manifest. A single draft can depend on several assertions. Keep all of them visible even when one determines the next action.
 
+[Saved outcomes](docs/results.json)
+
+## Use your own data
+
+Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+python -I -B -S handoff.py --init ../sales-content-review-input
+python -I -B -S handoff.py --folder ../sales-content-review-input --at 28
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Replace `--at 28` with a review tick inside the source permission window. Keep the inputs and results outside Git.
+
+**Read the result.** Count drafts with `actions` and affected passages with `claim_uses`. One draft may depend on several claims. Check `ticks_until_expiry` before scheduling a review.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. Four drafts need four actions. One tick remains before access expires.
+
+~~~sh
+python -I -B -S handoff.py --example
+~~~
+
+Expect `HOLD` and exit 3. Withhold unsupported drafts before assigning any rewrites.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Run the example
+
+From the project root, use Python 3.12 to run the fictional case locally.
+
+~~~sh
+python -I -B -S try_case.py
+python -I -B -S try_case.py --json
+~~~
+
+Use `--json` to inspect the evidence. A successful replay can include a held decision. Open [Review.html](Review.html) locally to compare the outcomes.
+
 ## How the decision works
 
 Join a dated claim comparison to the owner’s independently prepared manifest. Check scope, edition IDs, exact file digests and permission. Group the findings by draft and keep the most restrictive action alongside its supporting claims.
 
 ## Change the inputs
 
-Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.
+Try one change in a separate practice copy. Keep the original as a baseline.
 
 ~~~sh
 python -I -B -S review.py examples/editor/source.json examples/editor/delta.json --at 28 --json
@@ -57,23 +92,13 @@ Route renewal to the writer, onboarding to the citation editor and assurance to 
 
 The tool depends on the approved claim comparison and completeness of the dependency map. It cannot read unpublished policy changes or authorize a send. An unavailable source requires a fresh permission decision.
 
-## Review a folder
-
-Four drafts need four actions. One tick remains before access expires. This is the fictional input for the folder command.
-
-~~~sh
-python -I -B -S handoff.py --example
-~~~
-
-Expect `HOLD` and exit 3. Withhold unsupported drafts before assigning any rewrites.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Track drafts with expired evidence at the moment of proposed use. Count each draft once, even when it contains several affected claims. Review the oldest withheld item first.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+Before releasing a revised asset, check the channel, market, flight dates and approval in [Creative Clearance](https://github.com/ai-gtm-co/revenue-skills/tree/main/skills/gtm-creative-clearance). Record the new source revision alongside it.
 
 ## Scope and feedback
 

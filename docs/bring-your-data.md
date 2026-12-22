@@ -4,22 +4,11 @@
 
 **Sales enablement editor** · Route drafts to editors when buyer-facing claims change or lose support.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**HOLD** · Four drafts need four actions. One tick remains before access expires.
-
-Withhold the unsupported draft first. Two drafts use multiple claims. Count one priority per draft even when several claims changed.
-
-[Inspect the fictional decision](example-decision.json). Withhold unsupported drafts before assigning any rewrites.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -48,6 +37,8 @@ Replace every example control when reviewing another period. No control defaults
 [See the changed decision](changed-decision.json) · Expected state `UNVERIFIED`.
 
 ## What to take to the meeting
+
+**Sales enablement editor** — Count drafts with `actions` and affected passages with `claim_uses`. One draft may depend on several claims. Check `ticks_until_expiry` before scheduling a review.
 
 Withhold unsupported copy and identify drafts whose permission will expire before review.
 
@@ -79,6 +70,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Reacquire authorized source records and the matching comparison. Never extend an expiry manually.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**HOLD** · Four drafts need four actions. One tick remains before access expires.
+
+Withhold the unsupported draft first. Two drafts use multiple claims. Count one priority per draft even when several claims changed.
+
+[Inspect the fictional decision](example-decision.json). Withhold unsupported drafts before assigning any rewrites.
 
 ## Local operating limits
 
