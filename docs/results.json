@@ -1,0 +1,68 @@
+[
+  {
+    "arguments": [
+      "examples/editor/source.json",
+      "examples/editor/delta.json",
+      "--at",
+      "28",
+      "--json"
+    ],
+    "case": "Last permitted tick",
+    "exit": 3,
+    "result": {
+      "authority": "none",
+      "checked": 28,
+      "schema": "draft-review/1",
+      "scope": "renewals",
+      "source": "north",
+      "valid_before": 29,
+      "work": [
+        {
+          "action": "COMPARE",
+          "claims": {
+            "evidence": "COMPARE"
+          },
+          "draft": "assurance"
+        },
+        {
+          "action": "RELINK",
+          "claims": {
+            "reviewer": "RELINK"
+          },
+          "draft": "onboarding"
+        },
+        {
+          "action": "REWRITE",
+          "claims": {
+            "reviewer": "RELINK",
+            "term": "REWRITE"
+          },
+          "draft": "renewal"
+        },
+        {
+          "action": "WITHHOLD",
+          "claims": {
+            "extension": "WITHHOLD",
+            "term": "REWRITE"
+          },
+          "draft": "trial"
+        }
+      ]
+    }
+  },
+  {
+    "arguments": [
+      "examples/editor/source.json",
+      "examples/editor/delta.json",
+      "--at",
+      "29",
+      "--json"
+    ],
+    "case": "Access expires",
+    "exit": 4,
+    "result": {
+      "authority": "none",
+      "state": "UNAVAILABLE"
+    }
+  }
+]

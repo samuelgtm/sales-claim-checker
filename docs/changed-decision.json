@@ -1,0 +1,19 @@
+{
+  "authority": "none",
+  "checked": [],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {},
+  "mode": "supplied",
+  "next": "Reacquire authorized source records and the matching comparison. Never extend an expiry manually.",
+  "owner": "Sales enablement editor",
+  "reason": "NOT_CURRENT",
+  "schema": "revenue-decision/1",
+  "state": "UNVERIFIED",
+  "unchecked": [
+    "Unlisted drafts or claims",
+    "Legal or editorial approval",
+    "Publication"
+  ],
+  "workflow": "sales-content-review"
+}

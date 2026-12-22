@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' data: file:; base-uri 'none';form-action 'none'">
+<title>Sales Content Review · Worked example</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9faf6;color:#18242c;font:16px/1.55 system-ui,sans-serif}a{color:var(--ink);text-underline-offset:4px}nav,main{width:min(94%,1180px);margin:auto}nav{display:flex;align-items:center;gap:21px;padding:19px 0;font-size:14px;flex-wrap:wrap}nav b{font-size:16px;margin-right:auto}picture,img{display:block;width:100%}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.2vw,38px);line-height:1.16;letter-spacing:-.042em;margin:4px 0 15px}h2{font-size:24px;line-height:1.2;letter-spacing:-.025em;margin-bottom:6px}h3,.cap,summary{font:700 13px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb6618;outline-offset:3px}#grid{display:grid;grid-template-columns:1fr 1.16fr;gap:6%;padding:38px 0 24px}#grid>*{min-width:0}#steps,#answers{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#steps button,#answers button{padding:9px 14px;border:1px solid #99a9a3;background:#fff;border-radius:5px;font-size:15px;text-align:left}#steps button[aria-pressed=true],#answers button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}#answers button{flex:1 0 46%;min-width:140px}#finding{padding:24px;background:#edf1eb;border-left:4px solid var(--ink)}#number{font-size:clamp(28px,4.1vw,48px);letter-spacing:-.05em;line-height:1.15;margin-bottom:6px;color:var(--ink);font-weight:700}#status{margin:14px 0}summary{cursor:pointer;margin:17px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#152433;color:#f6fbff;border-radius:4px;padding:14px;margin:8px 0 14px;font:14px/1.5 ui-monospace,Consolas,monospace;max-height:430px;overflow:auto}footer{display:grid;grid-template-columns:1fr 1.16fr;gap:6%;padding:25px 0 48px;border-top:1px solid #c5ccc9}footer p{margin:7px 0}#feedback{font-weight:600;color:var(--ink)}#path{font-size:14px}#quiz{border-top:1px solid #bdc7c4;margin-top:28px;padding-top:20px}#quiz h3{margin-bottom:6px}.muted{font-size:14px;color:#536165}
+@media(max-width:760px){#grid,footer{grid-template-columns:1fr;gap:23px}#grid{padding-top:24px}nav{gap:13px;padding:12px 0}nav b{width:100%}#finding{padding:16px}#answers button{min-width:100%}#steps button{font-size:14px;padding:8px 10px}#quiz{padding-top:14px;margin-top:18px}}
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head><body class="scenario" ><nav><b>Sales Content Review</b><a href="Handbook.html">Handbook</a><a href="examples/editor/source.json">Example input</a></nav>
+<main><picture><source media="(max-width:600px)" srcset="docs/cover-small.svg"><img src="docs/cover.svg" alt="Four drafts need four different actions. One tick later, access expires."></picture>
+<noscript>Open <a href="Handbook.html">the guide</a> for the complete worked decision.</noscript>
+<div id="grid">
+<section><h1>What can a rep still say after a policy change?</h1><p>Approval now expires after 14 days instead of 30. A reviewer instruction moved without changing, while a trial extension disappeared. A blanket rewrite would waste time and still leave the unsupported promise in circulation.</p>
+<div id="quiz"><h3>Make the call</h3><p id="ask"></p><div id="answers" role="group" aria-labelledby="ask"></div><p id="feedback" role="status"></p></div></section>
+<section><h3 id="label">Compare the evidence</h3><div id="steps" role="group" aria-labelledby="label"></div>
+<section id="finding" aria-live="polite"><div id="number"></div><h2 id="action"></h2><p id="why"></p></section>
+<p id="status" class="muted"></p><details><summary>Inspect the original result</summary><pre id="raw"></pre><a href="docs/results.json">All saved outputs</a></details>
+</section></div>
+<footer><section><h2>Try a change</h2><p>At tick 28 inspect the trial record. It contains a term rewrite and a withheld extension. Move to tick 29 without changing either source file. The command must withhold the list entirely.</p><p id="path"><a href="docs/operator-guide.md">Operator guide</a> · <a href="sales_content_review/route.py">Read the calculation</a></p></section>
+<section><h3>Replay the example</h3><pre>python -I -B -S try_case.py --json</pre><p class="muted">Run in a terminal from the extracted folder. The viewer uses saved fictional results. It reads no live records and performs no remote actions.</p></section></footer>
+</main>
+<script>
+"use strict";
+const model={"steps":[["Tick 28","4 drafts","Route separately","Renewal needs a rewrite, onboarding a citation, assurance a comparison and trial a hold. Exit 3 keeps the editorial work visible."],["Tick 29","Access expired","Withhold the list","The exclusive permission boundary has passed. Exit 4 returns no draft queue. Reacquire the source and verify both editions."]],"quiz":["A trial draft has both a shorter term and an unsupported extension. Which action comes first?",["Rewrite the term","Withhold the draft"],1,"The unsupported extension controls the decision. Preserve the separate term rewrite for the editor."],"receipts":[{"case":"Last permitted tick","arguments":["examples/editor/source.json","examples/editor/delta.json","--at","28","--json"],"exit":3,"result":{"schema":"draft-review/1","authority":"none","source":"north","scope":"renewals","checked":28,"valid_before":29,"work":[{"draft":"assurance","action":"COMPARE","claims":{"evidence":"COMPARE"}},{"draft":"onboarding","action":"RELINK","claims":{"reviewer":"RELINK"}},{"draft":"renewal","action":"REWRITE","claims":{"reviewer":"RELINK","term":"REWRITE"}},{"draft":"trial","action":"WITHHOLD","claims":{"extension":"WITHHOLD","term":"REWRITE"}}]}},{"case":"Access expires","arguments":["examples/editor/source.json","examples/editor/delta.json","--at","29","--json"],"exit":4,"result":{"state":"UNAVAILABLE","authority":"none"}}],"map":[0,1]};
+const $=id=>document.getElementById(id);
+function choose(index){
+ const [label,num,action,why]=model.steps[index],row=model.receipts[model.map[index]];
+ for(const [i,b] of [...$("steps").children].entries())b.setAttribute("aria-pressed",String(i===index));
+ $("number").textContent=num;$("action").textContent=action;$("why").textContent=why;
+ $("status").textContent="Saved run · "+row.case+" · exit "+row.exit;
+ $("raw").textContent=JSON.stringify(row.result,null,2)
+}
+for(const [i,row] of model.steps.entries()){
+ const b=document.createElement("button");b.type="button";b.textContent=row[0];b.onclick=()=>choose(i);$("steps").append(b)
+}
+const [question,answers,correct,reason]=model.quiz;$("ask").textContent=question;
+for(const [i,text] of answers.entries()){
+ const b=document.createElement("button");b.type="button";b.textContent=text;b.setAttribute("aria-pressed","false");b.onclick=()=>{
+ for(const button of $("answers").children)button.setAttribute("aria-pressed",String(button===b));
+ $("feedback").textContent=(i===correct?"Correct. ":"Check that decision. ")+reason
+ };$("answers").append(b)
+}
+choose(0)
+</script></body></html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+<title>Sales Content Review · Handbook</title>
+<style>
+:root{color-scheme:light dark;--paper:white;--ink:#16303a;--sub:#48616b;--soft:#f1f6f7;--rule:#d4e1e3;--link:#075b76;--accent:#006750;--focus:#ae431e}
+@media(prefers-color-scheme:dark){:root{--paper:#101820;--ink:#ebf3f5;--sub:#b5c7cd;--soft:#1b2933;--rule:#344b58;--link:#89d7ff;--accent:#9de5c8;--focus:#ffab87}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.61 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--rule)}.head,.layout{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+.head{min-height:68px;display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:13px;flex-wrap:wrap}
+.head a{font-weight:650;font-size:18px;text-decoration:none}.head a:first-child{color:var(--ink)}.head a:last-child{font-size:15px}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;padding-top:30px}
+aside{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin;padding:0 10px 8px 4px}
+nav{display:grid;gap:3px;margin:15px 0}
+nav a{font-size:15px;line-height:1.3;color:var(--sub);text-decoration:none;padding:9px 10px;border-radius:4px}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--accent)}nav a[aria-current]{font-weight:700;box-shadow:inset 3px 0 var(--accent)}
+input{font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px;min-width:0;width:100%;padding:10px 12px}
+label{font-weight:600;font-size:15px;display:block;margin:3px 0 8px}.nothing{color:var(--sub);font-size:15px}
+main{min-width:0;max-width:866px}article{padding-bottom:45px;overflow-wrap:anywhere;outline:none}article:focus-visible{outline:0}
+a{color:var(--link);text-underline-offset:3px}p{margin:1em 0}picture{display:block}picture img{display:block;width:100%;height:auto;border-radius:5px}
+h1:has(picture){margin:0}h1:has(picture)+p a{font-size:15px;display:inline-block;margin:2px 0}
+h1,h2,h3,h4{letter-spacing:-.023em;text-wrap:balance;line-height:1.2;margin:1.6em 0 .55em}
+h1{margin-top:0;font-size:clamp(29px,4vw,42px)}h2{border-bottom:1px solid var(--rule);padding-bottom:11px;font-size:clamp(22px,2.25vw,29px)}h3{font-size:21px}
+pre,code{font-family:Consolas,monospace;font-size:.9em}code{background:var(--soft);word-break:normal;white-space:normal;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;background:#102a37;color:#e6f7f2;padding:18px 21px;line-height:1.47;border-radius:6px}
+pre code{white-space:pre-wrap;background:none;padding:0;font-size:1em}blockquote{margin:24px 0;padding:9px 17px;color:var(--sub);border-left:3px solid var(--accent)}
+.table{max-width:100%;overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;width:100%;text-align:left;line-height:1.46}
+th,td{border:1px solid var(--rule);vertical-align:top;padding:10px 12px;min-width:108px}th{background:var(--soft)}td:first-child{font-weight:550}
+li{margin:8px 0}ul,ol{padding-left:1.35em}
+.raw{border-top:1px solid var(--rule);padding:16px 0;color:var(--sub);font-size:15px}
+button{border:1px solid var(--rule);color:var(--link);background:var(--paper);border-radius:5px;font:inherit;min-height:44px;padding:5px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden],.mobile{display:none!important}
+@media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
+@media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
+<body class="manual"><header><div class="head"><a href="#doc-readme">Sales Content Review</a><a href="Review.html">Explore the case</a></div></header>
+<div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
+<label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
+<nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--operator-guide">Operator guide</a>
+<a href="#doc-docs--bring-your-data">Bring your own data</a>
+<a href="#doc-docs--decision-note">Which draft can a seller still use after a claim changes?</a>
+<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-docs--replay">Replay the decision</a>
+<a href="#doc-contributing">Report a discrepancy</a>
+<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Sales Content Review · Four drafts need four different actions. One tick later, access expires. Fictional example."></picture></h1>
+<p><a href="#doc-readme___run-the-example"><strong>Run the example</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="examples/editor/source.json">Input</a>   ·   <a href="docs/results.json">Saved results</a>   ·   <a href="sales_content_review/route.py">Source</a></p>
+<p><strong>Four drafts need four different actions. One tick later, access expires.</strong></p>
+<p>Approval now expires after 14 days instead of 30. A reviewer instruction moved without changing, while a trial extension disappeared. A blanket rewrite would waste time and still leave the unsupported promise in circulation.</p>
+<h2 id="doc-readme___run-the-example">Run the example</h2>
+<p>Open a terminal at the root of the extracted folder. Use Python 3.12. The fictional example runs locally without installing packages or connecting an account.</p>
+<pre><code>python -I -B -S try_case.py
+python -I -B -S try_case.py --json</code></pre>
+<p>The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open <a href="Review.html">Review.html</a> locally to make your own call and compare the outcomes.</p>
+<h2 id="doc-readme___what-can-a-rep-still-say-after-a-policy-change">What can a rep still say after a policy change?</h2>
+<picture>  <source media="(max-width: 600px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="1080" alt="Four drafts need four different actions. One tick later, access expires. Fictional case."></picture>
+<div class="table" tabindex="0"><table><thead><tr><th>Scenario</th><th>Result</th><th>Interpretation</th></tr></thead><tbody><tr><td>Tick 28</td><td><strong>4 drafts</strong></td><td>Renewal needs a rewrite, onboarding a citation, assurance a comparison and trial a hold. Exit 3 keeps the editorial work visible.</td></tr><tr><td>Tick 29</td><td><strong>Access expired</strong></td><td>The exclusive permission boundary has passed. Exit 4 returns no draft queue. Reacquire the source and verify both editions.</td></tr></tbody></table></div>
+<p>Compare the <a href="examples/editor/delta.json">claim decisions</a> with the independent source manifest. A single draft can depend on several assertions. Keep all of them visible even when one determines the next action.</p>
+<h2 id="doc-readme___how-the-decision-works">How the decision works</h2>
+<p>Join a dated claim comparison to the owner’s independently prepared manifest. Check scope, edition IDs, exact file digests and permission. Group the findings by draft and keep the most restrictive action alongside its supporting claims.</p>
+<h2 id="doc-readme___change-the-inputs">Change the inputs</h2>
+<p>Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.</p>
+<pre><code>python -I -B -S review.py examples/editor/source.json examples/editor/delta.json --at 28 --json
+python -I -B -S review.py examples/editor/source.json examples/editor/delta.json --at 29 --json</code></pre>
+<p>At tick 28 inspect the trial record. It contains a term rewrite and a withheld extension. Move to tick 29 without changing either source file. The command must withhold the list entirely.</p>
+<p><a href="#doc-docs--operator-guide">Follow the input rules</a> · <a href="#doc-docs--replay">See the exact commands and exit codes</a></p>
+<h2 id="doc-readme___who-decides-next">Who decides next</h2>
+<p>Route renewal to the writer, onboarding to the citation editor and assurance to the source owner. Hold the trial message until the extension has explicit support. Recheck every dependent draft before use.</p>
+<p>The tool depends on the approved claim comparison and completeness of the dependency map. It cannot read unpublished policy changes or authorize a send. An unavailable source requires a fresh permission decision.</p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>Four drafts need four actions. One tick remains before access expires. This is the fictional input for the folder command.</p>
+<pre><code>python -I -B -S handoff.py --example</code></pre>
+<p>Expect <code>HOLD</code> and exit 3. Withhold unsupported drafts before assigning any rewrites.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
+<h2 id="doc-readme___in-the-next-review">In the next review</h2>
+<p>Track drafts with expired evidence at the moment of proposed use. Count each draft once, even when it contains several affected claims. Review the oldest withheld item first.</p>
+<p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
+<p>Version 0.3.0. No open-source license is supplied for the original work. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
+<p><a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___decide-which-sales-drafts-can-still-use-a-claim">Decide which sales drafts can still use a claim</h1>
+<p>The source owner maintains permission and timing. An editor maintains a map from stable claim IDs to drafts. The reviewer of the two source editions supplies a separate claim comparison.</p>
+<pre><code>python -I -B -S review.py examples/editor/source.json examples/editor/delta.json --at 28
+python -I -B -S review.py examples/editor/source.json examples/editor/delta.json --at 29</code></pre>
+<p>At tick 28 the renewal needs a rewrite, onboarding needs a new citation, assurance needs comparison and the trial claim must be withheld. The first command exits 3 with an editorial queue. At tick 29 access expires. The second exits 4 and withholds the list. Obtain a newly permitted edition instead of advancing the expiry by hand.</p>
+<h2 id="doc-docs--operator-guide___replace-the-example">Replace the example</h2>
+<ol><li>Use a permitted offline <code>claim-delta/1</code> from Claim Diff or reproduce the <a href="examples/editor/delta.json">same contract</a>. Check the earlier and later edition IDs, exact file hashes, scope, source, checking time and expiry. Keep all passages in the restricted editorial workspace.</li><li>Have the source owner supply <a href="examples/editor/source.json">an independent manifest</a>. The source must still be permitted and <code>OBSERVED</code>. Use one monotonic clock with <code>observed ≤ retrieved ≤ checked ≤ at</code>. The review must precede both exclusive expiries. Any withdrawal supersedes an earlier allowance.</li><li>Bind the manifest to the exact comparison the owner reviewed. The following prints the digest for a trusted generated comparison. The owner must verify the contents before accepting that digest.</li></ol>
+<pre><code>from hashlib import sha256
+import json
+from pathlib import Path
+
+delta = json.loads(Path(&quot;examples/editor/delta.json&quot;).read_bytes())
+encoded = json.dumps(delta, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False)
+print(sha256(encoded.encode(&quot;utf-8&quot;)).hexdigest())</code></pre>
+<ol><li>Fill <code>drafts</code> with opaque draft IDs and every claim each uses. Never omit the weaker claims from the review. One missing passage can block a draft even when its other claim merely needs a rewrite.</li><li>Replace both paths and the review time. Review each line with the editor. <code>WITHHOLD</code> removes the unsupported claim from use, <code>COMPARE</code> needs judgment, <code>REWRITE</code> needs new wording and <code>RELINK</code> needs a current citation. An editor must check the final wording and permission again.</li></ol>
+<p>This route cannot verify the truth of a human judgment, discover unknown drafts, fetch a source or distribute copy. Keep the inventory, access decision and evidence under the source owner&#x27;s controls.</p><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
+<p><strong>Sales enablement editor</strong> · Route drafts to editors when buyer-facing claims change or lose support.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
+<pre><code>python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example</code></pre>
+<p><strong>HOLD</strong> · Four drafts need four actions. One tick remains before access expires.</p>
+<p>Withhold the unsupported draft first. Two drafts use multiple claims. Count one priority per draft even when several claims changed.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Withhold unsupported drafts before assigning any rewrites.</p>
+<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
+<pre><code>python -I -B -S handoff.py --init ../sales-content-review-input
+python -I -B -S handoff.py --folder ../sales-content-review-input --at 28</code></pre>
+<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
+<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>source.json</code></td><td><a href="examples/editor/source.json">examples/editor/source.json</a></td></tr><tr><td><code>delta.json</code></td><td><a href="examples/editor/delta.json">examples/editor/delta.json</a></td></tr></tbody></table></div>
+<p>Place the independent source owner file beside the permitted comparison. The clock must still be inside both permissions. Draft actions count each draft once. Claim uses can exceed that count because a draft can cite several claims.</p>
+<ul><li><code>--at</code> — Review tick in the permission window.</li></ul>
+<p>Replace every example control when reviewing another period. No control defaults apply to a supplied folder.</p>
+<p><strong>Change one thing in a practice copy.</strong> Run the same folder at tick 29. Expired permission must withhold the summary, including the list of draft actions.</p>
+<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>UNVERIFIED</code>.</p>
+<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p>Withhold unsupported copy and identify drafts whose permission will expire before review.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Source permission at review time</td><td>Unlisted drafts or claims</td></tr><tr><td>Local comparison edition and scope</td><td>Legal or editorial approval</td></tr><tr><td>Draft-level and claim-level actions</td><td>Publication</td></tr></tbody></table></div>
+<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
+<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
+<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
+<pre><code>python -I -B -S handoff.py --folder ../sales-content-review-input --at 28 --save ../sales-content-review-decision.json</code></pre>
+<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
+<p>Reacquire authorized source records and the matching comparison. Never extend an expiry manually.</p>
+<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
+<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
+<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--decision-note" tabindex="-1" aria-label="Which draft can a seller still use after a claim changes?"><h1 id="doc-docs--decision-note___which-draft-can-a-seller-still-use-after-a-claim-changes">Which draft can a seller still use after a claim changes?</h1>
+<p><strong>Check each draft at its own evidence boundary.</strong> At tick 28 one draft needs a comparison, one needs a new link, one needs rewriting and one must be withheld.</p>
+<h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
+<p>From the repository root, run these commands one at a time with the <a href="#doc-readme">documented runtime</a>. They create a new folder of fictional data next to the checkout. Use an empty destination. Leave the first folder unchanged for comparison.</p>
+<pre><code>python -I -B -S handoff.py --init ../sales-content-review-input
+python -I -B -S handoff.py --folder ../sales-content-review-input --at 28</code></pre>
+<p>Expect <strong><code>HOLD</code> (exit 3)</strong>. Check the <a href="docs/example-decision.json">first decision</a> before interpreting a nonzero exit. The program cannot authorize an operational change.</p>
+<h2 id="doc-docs--decision-note___change-one-thing">Change one thing</h2>
+<p>Create a second copy of the practice data.</p>
+<pre><code>python -I -B -S handoff.py --init ../sales-content-review-second</code></pre>
+<p>Repeat the folder command with <code>--at 29</code>. Leave the source, edition and four drafts unchanged.</p>
+<pre><code>python -I -B -S handoff.py --folder ../sales-content-review-second --at 29</code></pre>
+<p>Expect <strong><code>UNVERIFIED</code> (exit 4)</strong>. The underlying access has expired. Withhold the drafts until the editor obtains a current grant and the matching comparison. Extending the old clock would invalidate the review. Compare the <a href="docs/changed-decision.json">second decision</a> with the first. An invalid or unverified input supplies no decision amounts.</p>
+<h2 id="doc-docs--decision-note___take-it-to-the-owner">Take it to the owner</h2>
+<p><strong>Sales enablement editor</strong> · Give the editor the claim reference, the affected passage, source version and next review time. A moved passage and a changed promise require different evidence.</p>
+<p>Keep this note in the approved internal system. Use a reference to restricted evidence instead of copying rows into the note.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Record</th><th>What the next person needs</th></tr></thead><tbody><tr><td>Decision</td><td>The request, scope and action still blocked</td></tr><tr><td>Evidence</td><td>Source revision, cutoff with timezone and private reference</td></tr><tr><td>Accountability</td><td>Responsible owner, original deadline and next review time</td></tr><tr><td>Resolution</td><td>Decision, approving person, time and a way to check the result</td></tr></tbody></table></div>
+<h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
+<p>Track drafts with expired evidence at the moment of proposed use. Count each draft once, even when it contains several affected claims. Review the oldest withheld item first.</p>
+<p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Sales Content Review</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--replay" tabindex="-1" aria-label="Replay the decision"><h1 id="doc-docs--replay___replay-the-decision">Replay the decision</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="docs/results.json">Original outputs</a></p>
+<p>Run each command from the root. Exit codes belong to the underlying program. The separate rehearsal command compares each output with the original example.</p>
+<h2 id="doc-docs--replay___last-permitted-tick">Last permitted tick</h2>
+<pre><code>python -I -B -S review.py examples/editor/source.json examples/editor/delta.json --at 28 --json</code></pre>
+<p>Expected process exit <code>3</code>.</p>
+<p>Renewal needs a rewrite, onboarding a citation, assurance a comparison and trial a hold. Exit 3 keeps the editorial work visible.</p>
+<h2 id="doc-docs--replay___access-expires">Access expires</h2>
+<pre><code>python -I -B -S review.py examples/editor/source.json examples/editor/delta.json --at 29 --json</code></pre>
+<p>Expected process exit <code>4</code>.</p>
+<p>The exclusive permission boundary has passed. Exit 4 returns no draft queue. Reacquire the source and verify both editions.</p>
+<h2 id="doc-docs--replay___before-accepting-a-different-result">Before accepting a different result</h2>
+<ol><li>Save the original input and the rule or cutoff in force. Record who supplied each.</li><li>Change one fact in a separate copy. Write down the result you expect before running it.</li><li>Compare the complete evidence with a person who owns that decision. Stop on an unexplained difference.</li></ol>
+<h3 id="doc-docs--replay___a-useful-challenge">A useful challenge</h3>
+<p>At tick 28 inspect the trial record. It contains a term rewrite and a withheld extension. Move to tick 29 without changing either source file. The command must withhold the list entirely.</p>
+<h3 id="doc-docs--replay___boundary">Boundary</h3>
+<p>The tool depends on the approved claim comparison and completeness of the dependency map. It cannot read unpublished policy changes or authorize a send. An unavailable source requires a fresh permission decision.</p><p class="raw"><a href="docs/replay.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
+<p>Start with a working example on an unmodified copy. Run <code>python -I -B -S try_case.py</code> and preserve its exit code. The <a href="#doc-docs--replay">replay notes</a> distinguish individual decisions from the complete rehearsal.</p>
+<h2 id="doc-contributing___try-one-change">Try one change</h2>
+<p>At tick 28 inspect the trial record. It contains a term rewrite and a withheld extension. Move to tick 29 without changing either source file. The command must withhold the list entirely.</p>
+<h2 id="doc-contributing___what-makes-a-useful-report">What makes a useful report</h2>
+<ul><li>Record the version and runtime, the command, and one fictional input that isolates the problem.</li><li>State the decision you expected and the governing rule. Describe the actual result, which field differs and who would act on it.</li><li>Include the smallest proposed correction and an example that should stay unchanged. Preserve the existing terms.</li></ul>
+<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-sales-content-review">Safe use of Sales Content Review</h1>
+<p>The tool depends on the approved claim comparison and completeness of the dependency map. It cannot read unpublished policy changes or authorize a send. An unavailable source requires a fresh permission decision.</p>
+<p>Run only a trusted local copy. Use small, permitted records in a dedicated folder. Keep the original exports, review notes and any sensitive output outside version control. A random-looking reference can still identify a customer. Do not attach a live file, screenshot, receipt or log to a public report.</p>
+<p>For a sensitive finding, stop using the affected path. Contact the repository owner through an established private channel. Include the affected version, the command with invented filenames and a minimal fictional reproduction. Keep any original evidence under the data owner’s controls.</p>
+<p><a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
+<h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<script>
+const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
+const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')
+const index=pages.map((p,i)=>(items[i].textContent+' '+p.textContent).toLowerCase())
+function filter(){
+  const words=search.value.toLowerCase().trim().split(/\s+/)
+  items.forEach((item,i)=>{item.hidden=!words.every(w=>index[i].includes(w))})
+  document.querySelector('.nothing').hidden=items.some(el=>!el.hidden)
+}
+function setMenu(open){
+  aside.classList.toggle('open',open)
+  menu.setAttribute('aria-expanded',String(open))
+  if(open) search.focus()
+}
+function display(focus){
+  const target=document.getElementById(location.hash.slice(1))||pages[0]
+  const here=target.closest('article')||pages[0]
+  setMenu(false)
+  if(search.value){search.value="";filter()}
+  items.forEach((a,i)=>{
+    pages[i].hidden=pages[i]!==here
+    if (pages[i]===here) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
+  if (focus) here.focus({preventScroll:true})
+  if(here===target) window.scrollTo(0,0)
+  else target.scrollIntoView()
+}
+search.addEventListener('input',filter)
+menu.addEventListener('click',()=>setMenu(!aside.classList.contains('open')))
+aside.addEventListener('keydown',e=>{if(e.key==='Escape'&&aside.classList.contains('open')){setMenu(false);menu.focus()}})
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if (link&&link.hash&&link.hash===location.hash&&link.pathname===location.pathname) display(true)
+})
+window.addEventListener('hashchange',()=>display(true))
+document.documentElement.classList.add('enhanced')
+display(false)
+</script></body></html>

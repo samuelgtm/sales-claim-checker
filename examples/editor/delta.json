@@ -1,0 +1,71 @@
+{
+  "schema": "claim-delta/1",
+  "source": "north",
+  "scope": "renewals",
+  "authority": "none",
+  "checked": 24,
+  "until": 35,
+  "earlier": {
+    "id": "E1",
+    "sha256": "d37a52821f37ef4f6442c73d2645476deceaf5e1fe4d0e40d7cc6acd4410a899"
+  },
+  "later": {
+    "id": "E2",
+    "sha256": "25949f2fde06a13d8560355bd3913d34abedb98279c1e2d8628387fa8ad16d01"
+  },
+  "claims": [
+    {
+      "claim": "evidence",
+      "before": [
+        4,
+        4
+      ],
+      "after": [
+        4,
+        4
+      ],
+      "meaning": "UNCHECKED",
+      "wording_changed": true,
+      "action": "COMPARE"
+    },
+    {
+      "claim": "extension",
+      "before": [
+        5,
+        5
+      ],
+      "after": null,
+      "meaning": "UNCHECKED",
+      "wording_changed": true,
+      "action": "WITHHOLD"
+    },
+    {
+      "claim": "reviewer",
+      "before": [
+        2,
+        2
+      ],
+      "after": [
+        3,
+        3
+      ],
+      "meaning": "UNCHECKED",
+      "wording_changed": false,
+      "action": "RELINK"
+    },
+    {
+      "claim": "term",
+      "before": [
+        3,
+        3
+      ],
+      "after": [
+        2,
+        2
+      ],
+      "meaning": "CHANGED",
+      "wording_changed": true,
+      "action": "REWRITE"
+    }
+  ]
+}

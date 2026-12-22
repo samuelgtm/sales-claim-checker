@@ -1,0 +1,44 @@
+{
+  "authority": "none",
+  "checks": [
+    "Source permission at review time",
+    "Local comparison edition and scope",
+    "Draft-level and claim-level actions"
+  ],
+  "commands": [
+    "python -I -B -S handoff.py --describe",
+    "python -I -B -S handoff.py --example",
+    "python -I -B -S handoff.py --init ../sales-content-review-input",
+    "python -I -B -S handoff.py --folder ../sales-content-review-input --at 28"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "delta.json": "examples/editor/delta.json",
+    "source.json": "examples/editor/source.json"
+  },
+  "not_checked": [
+    "Unlisted drafts or claims",
+    "Legal or editorial approval",
+    "Publication"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {
+    "at": "Review tick in the permission window"
+  },
+  "purpose": "Route drafts to editors when buyer-facing claims change or lose support.",
+  "recovery": "Reacquire authorized source records and the matching comparison. Never extend an expiry manually.",
+  "reviewer": "Sales enablement editor",
+  "runtime": "Python 3.12",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "sales-content-review"
+}

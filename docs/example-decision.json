@@ -1,0 +1,40 @@
+{
+  "authority": "none",
+  "checked": [
+    "Source permission at review time",
+    "Local comparison edition and scope",
+    "Draft-level and claim-level actions"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "actions": {
+      "COMPARE": 1,
+      "RELINK": 1,
+      "REWRITE": 1,
+      "WITHHOLD": 1
+    },
+    "claim_uses": {
+      "COMPARE": 1,
+      "RELINK": 2,
+      "REWRITE": 2,
+      "WITHHOLD": 1
+    },
+    "drafts": 4,
+    "multiple_claims": 2,
+    "next_action": "WITHHOLD",
+    "ticks_until_expiry": 1
+  },
+  "input_sha256": "5793c64812252cdc473f62895cd153a395de1725c67bd9c765ddaa7d94df940b",
+  "mode": "example",
+  "next": "Withhold unsupported drafts before assigning any rewrites.",
+  "owner": "Sales enablement editor",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Unlisted drafts or claims",
+    "Legal or editorial approval",
+    "Publication"
+  ],
+  "workflow": "sales-content-review"
+}
