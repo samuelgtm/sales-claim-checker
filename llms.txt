@@ -1,4 +1,4 @@
-# Sales Content Review
+# Sales Claim Checker
 
 > Route drafts to editors when buyer-facing claims change or lose support.
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
-<title>Sales Content Review · Handbook</title>
+<title>Sales Claim Checker · Handbook</title>
 <style>
 :root{color-scheme:light dark;--paper:white;--ink:#16303a;--sub:#48616b;--soft:#f1f6f7;--rule:#d4e1e3;--link:#075b76;--accent:#006750;--focus:#ae431e}
 @media(prefers-color-scheme:dark){:root{--paper:#101820;--ink:#ebf3f5;--sub:#b5c7cd;--soft:#1b2933;--rule:#344b58;--link:#89d7ff;--accent:#9de5c8;--focus:#ffab87}}
@@ -34,7 +34,7 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 @media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
 @media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
 </style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
-<body class="manual"><header><div class="head"><a href="#doc-readme">Sales Content Review</a><a href="Review.html">Explore the case</a></div></header>
+<body class="manual"><header><div class="head"><a href="#doc-readme">Sales Claim Checker</a><a href="Review.html">Explore the case</a></div></header>
 <div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
 <label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
 <nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
@@ -45,7 +45,7 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <a href="#doc-docs--replay">Replay the decision</a>
 <a href="#doc-contributing">Report a discrepancy</a>
 <a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
-<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Sales Content Review · Four drafts need four different actions. One tick later, access expires. Fictional example."></picture></h1>
+<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Sales Claim Checker · Four drafts need four different actions. One tick later, access expires. Fictional example."></picture></h1>
 <p><a href="#doc-readme___run-the-example"><strong>Run the example</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="examples/editor/source.json">Input</a>   ·   <a href="docs/results.json">Saved results</a>   ·   <a href="sales_content_review/route.py">Source</a></p>
 <p><strong>Four drafts need four different actions. One tick later, access expires.</strong></p>
 <p>Approval now expires after 14 days instead of 30. A reviewer instruction moved without changing, while a trial extension disappeared. A blanket rewrite would waste time and still leave the unsupported promise in circulation.</p>
@@ -151,7 +151,7 @@ python -I -B -S handoff.py --folder ../sales-content-review-input --at 28</code>
 <div class="table" tabindex="0"><table><thead><tr><th>Record</th><th>What the next person needs</th></tr></thead><tbody><tr><td>Decision</td><td>The request, scope and action still blocked</td></tr><tr><td>Evidence</td><td>Source revision, cutoff with timezone and private reference</td></tr><tr><td>Accountability</td><td>Responsible owner, original deadline and next review time</td></tr><tr><td>Resolution</td><td>Decision, approving person, time and a way to check the result</td></tr></tbody></table></div>
 <h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
 <p>Track drafts with expired evidence at the moment of proposed use. Count each draft once, even when it contains several affected claims. Review the oldest withheld item first.</p>
-<p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Sales Content Review</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Sales Claim Checker</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
 <p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
 <p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
@@ -179,7 +179,7 @@ python -I -B -S handoff.py --folder ../sales-content-review-input --at 28</code>
 <h2 id="doc-contributing___what-makes-a-useful-report">What makes a useful report</h2>
 <ul><li>Record the version and runtime, the command, and one fictional input that isolates the problem.</li><li>State the decision you expected and the governing rule. Describe the actual result, which field differs and who would act on it.</li><li>Include the smallest proposed correction and an example that should stay unchanged. Preserve the existing terms.</li></ul>
 <p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-sales-content-review">Safe use of Sales Content Review</h1>
+<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-sales-content-review">Safe use of Sales Claim Checker</h1>
 <p>The tool depends on the approved claim comparison and completeness of the dependency map. It cannot read unpublished policy changes or authorize a send. An unavailable source requires a fresh permission decision.</p>
 <p>Run only a trusted local copy. Use small, permitted records in a dedicated folder. Keep the original exports, review notes and any sensitive output outside version control. A random-looking reference can still identify a customer. Do not attach a live file, screenshot, receipt or log to a public report.</p>
 <p>For a sensitive finding, stop using the affected path. Contact the repository owner through an established private channel. Include the affected version, the command with invented filenames and a minimal fictional reproduction. Keep any original evidence under the data owner’s controls.</p>

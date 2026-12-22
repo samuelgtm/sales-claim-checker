@@ -46,4 +46,4 @@ Keep this note in the approved internal system. Use a reference to restricted ev
 
 Track drafts with expired evidence at the moment of proposed use. Count each draft once, even when it contains several affected claims. Review the oldest withheld item first.
 
-[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Sales Content Review](../README.md)
+[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Sales Claim Checker](../README.md)

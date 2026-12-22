@@ -1,4 +1,4 @@
-# Safe use of Sales Content Review
+# Safe use of Sales Claim Checker
 
 The tool depends on the approved claim comparison and completeness of the dependency map. It cannot read unpublished policy changes or authorize a send. An unavailable source requires a fresh permission decision.
 

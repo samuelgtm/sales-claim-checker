@@ -1,6 +1,6 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Sales Content Review · Four drafts need four different actions. One tick later, access expires. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Sales Claim Checker · Four drafts need four different actions. One tick later, access expires. Fictional example.">
 </picture></h1>
 
 [**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/editor/source.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](sales_content_review/route.py)
