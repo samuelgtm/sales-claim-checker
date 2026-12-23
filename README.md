@@ -13,6 +13,8 @@
 | **Read** | An editorial queue that distinguishes a comparison, a reference repair, a rewrite and a withheld draft. |
 | **Sales enablement editor** | Block unsupported copy first. Recheck evidence and usage rights before a reviewer clears a revised draft. |
 
+Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## What can a rep still say after a policy change?
 
 In the fictional revision, a shorter approval window and a removed trial exception put four drafts on different paths. Approval now lasts 14 days instead of 30. One instruction simply moved.
