@@ -53,11 +53,12 @@ At expiry, withhold the entire action list. Renew permission and check the sourc
 
 **Bring these records.** The source permission record and a comparison of claim revisions, drafts and permitted uses. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/ai-gtm-co/reply-desk)
 
-From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. [Preflight](docs/agent-run.md#check-the-packet-before-review) checks the inputs. The last command checks that the same files reached the decision.
 
 ~~~sh
 python -I -B -S agent.py init ../packets/sales-claim-checker
-python -I -B -S agent.py run ../packets/sales-claim-checker --at 28 --save ../sales-claim-checker-decision.json
+python -I -B -S agent.py preflight ../packets/sales-claim-checker --save ../sales-claim-checker-ready.json
+python -I -B -S agent.py run ../packets/sales-claim-checker --at 28 --expect ../sales-claim-checker-ready.json --save ../sales-claim-checker-decision.json
 ~~~
 
 **Expected result · `HOLD`.** Withhold the affected copy and check the remaining permission window before assigning rewrites. A business hold exits with code 3. The sample uses permission tick `28`. For a real run, replace both clock arguments with the current permission tick.

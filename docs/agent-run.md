@@ -8,11 +8,20 @@ Use Python 3.12 for the wrapper. The review itself requires Python 3.12. Run ins
 python -I -B -S agent.py describe
 python -I -B -S agent.py example
 python -I -B -S agent.py init ../packet
-python -I -B -S agent.py run ../packet --at 28 --save ../first.json --actions ../review.csv
+python -I -B -S agent.py preflight ../packet --save ../ready.json --actions ../gaps.csv
+python -I -B -S agent.py run ../packet --at 28 --expect ../ready.json --save ../first.json --actions ../review.csv
 ```
 
 The first run uses fictional records. Replace the entire packet with a consistent export and set the controls in [the input guide](bring-your-data.md) before making a real comparison. `init` creates a new folder. It never updates one in place.
 
+
+## Check the packet before review
+
+`preflight` checks the 2 required files and lists structural problems by expected path. A `READY` result exits 0. `UNVERIFIED` exits 4. Correct the issues in `gaps.csv` and repeat with new output names.
+
+`--expect` binds the review to those exact files, the tool edition and any mapping. A change requires a new preflight. The fingerprint detects changed bytes. It cannot verify who supplied them, establish consent or grant approval. Use the current permission tick for the actual review. Permission may expire while the evidence files stay unchanged.
+
+Keep the packet and reports in private folders outside version control. Each output must have a new path. The review checks output paths before writing. Keep `ready.json` with the resulting decision.
 
 ## Read the result
 
