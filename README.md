@@ -49,6 +49,37 @@ At expiry, withhold the entire action list. Renew permission and check the sourc
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the outbound route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#outbound)
 
+## Check outbound copy against a permission change
+
+**Bring these records.** The source permission record and a comparison of claim revisions, drafts and permitted uses. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/ai-gtm-co/reply-desk)
+
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+
+~~~sh
+python -I -B -S agent.py init ../packets/sales-claim-checker
+python -I -B -S agent.py run ../packets/sales-claim-checker --at 28 --save ../sales-claim-checker-decision.json
+~~~
+
+**Expected result · `HOLD`.** Withhold the affected copy and check the remaining permission window before assigning rewrites. A business hold exits with code 3. The sample uses permission tick `28`. For a real run, replace both clock arguments with the current permission tick.
+
+For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `sales-claim-checker/` are `delta.json`, `source.json`.
+
+<details>
+<summary>Open this review in Revenue desk</summary>
+
+Use the matching [Revenue Skills installation](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md) alongside this checkout. Start here, then switch into the sibling directory.
+
+~~~sh
+cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../sales-claim-checker-cut
+python -I -B -S gtm.py run-all ../sales-claim-checker-cut --exports ../packets --only sales-claim-checker --claim-at 28 --out ../sales-claim-checker-checks
+python -I -B -S gtm.py dashboard ../sales-claim-checker-cut --run ../sales-claim-checker-checks --out ../sales-claim-checker-desk.html
+~~~
+
+Open the local HTML file and select **Reviews** for the finding, next step and reviewer. Keep `sales-claim-checker-checks/run.json` with the source cut. The [complete outbound review](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#outbound) requires the other packets too.
+
+</details>
+
 ## Use your own data
 
 Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
