@@ -5,7 +5,7 @@
 
 **Find which drafts become unsafe when a source changes.** A revised offer can affect a campaign headline, a proposal and a seller’s follow-up differently. Trace every registered use of the claim before the next send.
 
-[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Source format](examples/editor/source.json) &nbsp; · &nbsp; [Review rules](sales_content_review/route.py)
 
@@ -34,6 +34,20 @@ In the fictional revision, a shorter approval window and a removed trial excepti
 Compare the [claim decisions](examples/editor/delta.json) with the independent source manifest. A single draft can depend on several assertions. Keep all of them visible even when one determines the next action.
 
 [Saved outcomes](docs/results.json)
+
+## Can the editor still use this source?
+
+Fictional replay with one change to the input.
+
+| Permission clock | Tick 28 | Tick 29 |
+| --- | --- | --- |
+| Drafts assessed | 4 drafts | Unavailable |
+| Drafts to withhold | 1 draft | Unavailable |
+| Review | [HOLD](docs/example-decision.json) | [UNVERIFIED](docs/changed-decision.json) |
+
+At expiry, withhold the entire action list. Renew permission and check the source revision before handing a rewrite to an editor.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the outbound route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#outbound)
 
 ## Use your own data
 
