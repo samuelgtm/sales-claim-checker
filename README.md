@@ -5,6 +5,8 @@
 
 **Find which drafts become unsafe when a source changes.** A revised offer can affect a campaign headline, a proposal and a seller’s follow-up differently. Trace every registered use of the claim before the next send.
 
+[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Source format](examples/editor/source.json) &nbsp; · &nbsp; [Review rules](sales_content_review/route.py)
 
 | Editorial review before a send | What to expect |
