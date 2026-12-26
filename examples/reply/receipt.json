@@ -1,0 +1,261 @@
+{
+  "schema": "reply-evidence/1",
+  "state": "REVIEW",
+  "basis": "8e041e6076069fe7be74389e12ce0bf44933fd2cac01d1c7ef32d1819f80ae47",
+  "workspace": "North",
+  "case_id": "Q-101",
+  "source": "M101-1",
+  "edition": "v1",
+  "as_of": "2026-12-15T10:00:00Z",
+  "expires_at": "2027-01-01T00:00:00Z",
+  "source_sha256": "c403e9ab05e1adc81fed136347ac1e9bd0e0adf9451397d38065c30cfe91621b",
+  "reviewer": "editor-1",
+  "at": "2026-12-15T10:01:00Z",
+  "confirmation_sha256": "45d391e794d805ca8af66663bf74843ec8ce743228cdd9ecee2eec54958d383f",
+  "stop": "marketing",
+  "send": false,
+  "write": false,
+  "authority": "none",
+  "external_actions": 0,
+  "findings": [
+    {
+      "id": "e-18cb53a35d697d8865445312",
+      "field": "intent",
+      "value": "quote",
+      "span": {
+        "start": 0,
+        "end": 19,
+        "sha256": "997fabcfe90165f8f60cb8983238a463667f6693e4a55afd708363e4417a0034"
+      },
+      "superseded": false
+    },
+    {
+      "id": "e-176c71d0fc9a496c2afb99f3",
+      "field": "seats",
+      "value": "41",
+      "span": {
+        "start": 24,
+        "end": 32,
+        "sha256": "102f52fc2508a7996aefe8ac017416aade5f28cd5a42e1d02d8836d68ab23ed3"
+      },
+      "superseded": true
+    },
+    {
+      "id": "e-8eb160701dbba1477f03b870",
+      "field": "seats",
+      "value": "14",
+      "span": {
+        "start": 56,
+        "end": 64,
+        "sha256": "9507b3af0f30505608eb94bbe28aa84c28663929ed420ca5ed87b03b74bd0b05"
+      },
+      "superseded": false,
+      "replaces": "e-176c71d0fc9a496c2afb99f3"
+    },
+    {
+      "id": "e-5b432598b275aecec47a8026",
+      "field": "sso",
+      "value": "yes",
+      "span": {
+        "start": 74,
+        "end": 89,
+        "sha256": "9c60363772690d5ff45f2d0b80da7d589dc725a5a11ad7843ea76962ae913bc7"
+      },
+      "superseded": false
+    },
+    {
+      "id": "e-46ad556d6268cbe8ce0130a5",
+      "field": "locations",
+      "value": "2",
+      "span": {
+        "start": 99,
+        "end": 110,
+        "sha256": "57504d6edf702b24db5ba4ce7a3ba2d27da1c5eab2e0c0a99c52914ec5590b4a"
+      },
+      "superseded": false
+    },
+    {
+      "id": "e-8046f621ea3ffa0793306a2d",
+      "field": "intent",
+      "value": "stop_campaign",
+      "span": {
+        "start": 112,
+        "end": 148,
+        "sha256": "73f9c9ed0c612f91f44efb0c122e72472fbc8a6c4d4a1f437873d6148f518a8a"
+      },
+      "superseded": false
+    }
+  ],
+  "issues": [],
+  "ignored_quote_sections": 1,
+  "confirmed": [
+    "e-18cb53a35d697d8865445312",
+    "e-8eb160701dbba1477f03b870",
+    "e-5b432598b275aecec47a8026",
+    "e-46ad556d6268cbe8ce0130a5",
+    "e-8046f621ea3ffa0793306a2d"
+  ],
+  "evaluation": {
+    "schema": "reply-desk/1",
+    "workspace": "North",
+    "cut": "2026-12-15T10:00:00Z",
+    "current_controls": "2026-12-15T10:00:00Z",
+    "currency": "USD",
+    "actions": 0,
+    "authority": "none",
+    "summary": {
+      "cases": 1,
+      "HOLD": 0,
+      "REVIEW": 1,
+      "ROUTE": 0,
+      "stop_cases": 1,
+      "stop_contacts": 1,
+      "pending_changes": 2,
+      "late": 1,
+      "mixed": 1,
+      "uncertain": 0
+    },
+    "rows": [
+      {
+        "case_id": "Q-101",
+        "owner": "West",
+        "due_at": "2026-12-15T09:45:00Z",
+        "origin": "campaign",
+        "cohort": "holdout",
+        "association": "matched",
+        "stop": "marketing",
+        "coverage": "covered",
+        "gaps": [],
+        "current": {
+          "seats": "25",
+          "seats_rev": "S1",
+          "sso": "no",
+          "sso_rev": "A1",
+          "plan": "Scale"
+        },
+        "events": [
+          {
+            "id": "e-18cb53a35d697d8865445312",
+            "source": "M101-1",
+            "edition": "v1",
+            "author": "buyer",
+            "occurred": "2026-12-15T09:02:00Z",
+            "received": "2026-12-15T09:03:00Z",
+            "field": "intent",
+            "value": "quote",
+            "replaces": null,
+            "base_rev": null
+          },
+          {
+            "id": "e-5b432598b275aecec47a8026",
+            "source": "M101-1",
+            "edition": "v1",
+            "author": "buyer",
+            "occurred": "2026-12-15T09:02:00Z",
+            "received": "2026-12-15T09:03:00Z",
+            "field": "sso",
+            "value": "yes",
+            "replaces": null,
+            "base_rev": "A1"
+          },
+          {
+            "id": "e-8046f621ea3ffa0793306a2d",
+            "source": "M101-1",
+            "edition": "v1",
+            "author": "buyer",
+            "occurred": "2026-12-15T09:02:00Z",
+            "received": "2026-12-15T09:03:00Z",
+            "field": "intent",
+            "value": "stop_campaign",
+            "replaces": null,
+            "base_rev": null
+          },
+          {
+            "id": "e-8eb160701dbba1477f03b870",
+            "source": "M101-1",
+            "edition": "v1",
+            "author": "buyer",
+            "occurred": "2026-12-15T09:02:00Z",
+            "received": "2026-12-15T09:03:00Z",
+            "field": "seats",
+            "value": "14",
+            "replaces": null,
+            "base_rev": "S1"
+          }
+        ],
+        "decision": "REVIEW",
+        "minutes_left": -15,
+        "overdue": true,
+        "tasks": [
+          "suppression",
+          "sales"
+        ],
+        "reasons": [],
+        "notes": [],
+        "fields": [
+          {
+            "field": "seats",
+            "current": "25",
+            "value": "14",
+            "revision": "S1",
+            "basis": "S1",
+            "citation": {
+              "source": "M101-1",
+              "edition": "v1",
+              "event": "e-8eb160701dbba1477f03b870",
+              "received": "2026-12-15T09:03:00Z"
+            },
+            "replaced": [],
+            "status": "PROPOSE"
+          },
+          {
+            "field": "sso",
+            "current": "no",
+            "value": "yes",
+            "revision": "A1",
+            "basis": "A1",
+            "citation": {
+              "source": "M101-1",
+              "edition": "v1",
+              "event": "e-5b432598b275aecec47a8026",
+              "received": "2026-12-15T09:03:00Z"
+            },
+            "replaced": [],
+            "status": "PROPOSE"
+          }
+        ],
+        "changes": [
+          "seats",
+          "sso"
+        ],
+        "comparison": {
+          "status": "COMPARE",
+          "choices": [
+            "Team"
+          ],
+          "monthly_minor": 15900,
+          "current_fits": true,
+          "current_premium_minor": 26100,
+          "qualifying_options": [
+            {
+              "plan": "Team",
+              "monthly_minor": 15900
+            },
+            {
+              "plan": "Scale",
+              "monthly_minor": 42000
+            }
+          ]
+        },
+        "intents": [
+          "quote",
+          "stop_campaign"
+        ],
+        "human_required": true,
+        "write": false,
+        "send": false
+      }
+    ]
+  },
+  "next_action": "Apply the strongest restriction in your authorized system. Review the cited bytes and decision."
+}

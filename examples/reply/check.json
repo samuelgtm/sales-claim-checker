@@ -1,0 +1,19 @@
+{
+  "schema": "buyer-claim-card/1",
+  "workspace": "North",
+  "case_id": "Q-101",
+  "source": "M101-1",
+  "edition": "v1",
+  "receipt_sha256": "be9c597dfc52a373663475fe25c8a2f5f342685d245c6fcdcca0c594695881a9",
+  "scope": "renewals",
+  "draft": "onboarding",
+  "purpose": "requested_quote",
+  "facts": {
+    "seats": "14",
+    "sso": "yes",
+    "locations": "2"
+  },
+  "claims": [
+    "reviewer"
+  ]
+}

@@ -155,3 +155,16 @@ Before releasing a revised asset, check the channel, market, flight dates and ap
 Version 0.3.0. Original material is covered by the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). After extraction, open [Handbook.html](Handbook.html) to search the guides offline. On GitHub the HTML links display source code. [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
+
+## Check a draft against a buyer reply
+
+```sh
+python -I -B -S buyer_claims.py examples/reply/held.json examples/reply/receipt.json examples/reply/message.txt examples/editor --at 2026-12-15T10:10:00Z --tick 24 --brief
+python -I -B -S buyer_claims.py examples/reply/check.json examples/reply/receipt.json examples/reply/message.txt examples/editor --at 2026-12-15T10:10:00Z --tick 24 --brief
+```
+
+The first [claim card](examples/reply/held.json) gives the buyer 41 seats, promises an unregistered upgrade, cites a changed term and uses the message for marketing. Expect HOLD (3). The second limits the review to the requested quote and confirms 14 seats, SSO and two locations against the original bytes. Marketing stays blocked. REVIEW (0) still requires an editor and a separate contact-permission decision.
+
+Use a verified [Reply Desk receipt](https://github.com/ai-gtm-co/reply-desk#start-with-the-actual-reply) and the exact local message. Pin the independently reviewed receipt file digest in the card. Match workspace, case, source and edition. Supply the actual UTC access cut and the separate editorial reference tick. Changed bytes or expired evidence return UNVERIFIED (4).
+
+List the structured buyer facts and every registered product claim in the intended draft. A missing claim, unsupported value or outstanding editorial change blocks the card. This check cannot discover statements omitted from the card or validate arbitrary copy. Confirm the final wording, current grants, purpose and suppression history yourself. Only use evidence you are permitted to review. Keep drafts, receipts and messages private.
