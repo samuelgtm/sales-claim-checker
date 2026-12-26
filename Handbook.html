@@ -119,11 +119,16 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <a href="#doc-docs--design--readme">Sales Claim Checker illustrations</a>
 <a href="#doc-docs--replay">Replay the decision</a>
 <a href="#doc-contributing">Report a discrepancy</a>
-<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<a href="#doc-security">Safe use</a>
+<a href="#doc-notice">License scope</a>
+<a href="#doc-docs--agent-run">Run sales-claim-checker from an agent</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
 <main><label id="section-nav" class="jump" hidden><span>ON THIS PAGE</span><select aria-label="Jump to section"></select></label><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Sales Claim Checker · Trace an edited source to the sales copy that depends on it."></picture></h1>
 <p><strong>Find which drafts become unsafe when a source changes.</strong> A revised offer can affect a campaign headline, a proposal and a seller’s follow-up differently. Trace every registered use of the claim before the next send.</p>
+<pre><code>python -I -B -S handoff.py --example --brief</code></pre>
+<p><strong>HOLD (3).</strong> Four drafts depend on the source. One needs rewriting, one needs a comparison, one must be withheld and one can be relinked. Run locally with Python 3.12.</p>
+<p><a href="docs/starter.md">Agent starter</a> · <a href="#doc-docs--agent-run">Run an agent review</a> · <a href="#doc-docs--agent-run___compare-two-reviews">Compare runs</a></p>
 <p><a href="#doc-readme___use-your-own-data"><strong>Use your data</strong></a>   ·   <a href="docs/example-decision.json">Output JSON</a>   ·   <a href="examples/editor/source.json">Source format</a>   ·   <a href="sales_content_review/route.py">Review rules</a></p>
-<div class="table intro-table" tabindex="0"><table><thead><tr><th>Editorial review before a send</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>A source edition, a change record, the claims and drafts linked to them, and the review time.</td></tr><tr><td><strong>Read</strong></td><td>An editorial queue that distinguishes a comparison, a reference repair, a rewrite and a withheld draft.</td></tr><tr><td><strong>Sales enablement editor</strong></td><td>Block unsupported copy first. Recheck evidence and usage rights before a reviewer clears a revised draft.</td></tr></tbody></table></div>
+<div class="table" tabindex="0"><table><thead><tr><th>Editorial review before a send</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>A source edition, a change record, the claims and drafts linked to them, and the review time.</td></tr><tr><td><strong>Read</strong></td><td>An editorial queue that distinguishes a comparison, a reference repair, a rewrite and a withheld draft.</td></tr><tr><td><strong>Sales enablement editor</strong></td><td>Block unsupported copy first. Recheck evidence and usage rights before a reviewer clears a revised draft.</td></tr></tbody></table></div>
 <p>Run <code>python -I -B -S handoff.py --example --brief</code> for a short decision with the example files. Add <code>--brief</code> to your <code>--folder</code> command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.</p>
 <h2 id="doc-readme___what-can-a-rep-still-say-after-a-policy-change">What can a rep still say after a policy change?</h2>
 <p>In the fictional revision, a shorter approval window and a removed trial exception put four drafts on different paths. Approval now lasts 14 days instead of 30. One instruction simply moved.</p>
@@ -131,6 +136,28 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <div class="table" tabindex="0"><table><thead><tr><th>Scenario</th><th>Result</th><th>Interpretation</th></tr></thead><tbody><tr><td>Tick 28</td><td><strong>4 drafts</strong></td><td>Renewal needs a rewrite, onboarding a citation, assurance a comparison and trial a hold. Exit 3 keeps the editorial work visible.</td></tr><tr><td>Tick 29</td><td><strong>Access expired</strong></td><td>The exclusive permission boundary has passed. Exit 4 returns no draft queue. Reacquire the source and verify both editions.</td></tr></tbody></table></div>
 <p>Compare the <a href="examples/editor/delta.json">claim decisions</a> with the independent source manifest. A single draft can depend on several assertions. Keep all of them visible even when one determines the next action.</p>
 <p><a href="docs/results.json">Saved outcomes</a></p>
+<h2 id="doc-readme___can-the-editor-still-use-this-source">Can the editor still use this source?</h2>
+<p>Fictional replay with one change to the input.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Permission clock</th><th>Tick 28</th><th>Tick 29</th></tr></thead><tbody><tr><td>Drafts assessed</td><td>4 drafts</td><td>Unavailable</td></tr><tr><td>Drafts to withhold</td><td>1 draft</td><td>Unavailable</td></tr><tr><td>Review</td><td><a href="docs/example-decision.json">HOLD</a></td><td><a href="docs/changed-decision.json">UNVERIFIED</a></td></tr></tbody></table></div>
+<p>At expiry, withhold the entire action list. Renew permission and check the source revision before handing a rewrite to an editor.</p>
+<p><a href="#doc-docs--bring-your-data">Reproduce the change</a> · <a href="docs/starter.md">Copy an agent prompt</a> · <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#outbound">See the outbound route</a></p>
+<h2 id="doc-readme___check-outbound-copy-against-a-permission-change">Check outbound copy against a permission change</h2>
+<p><strong>Bring these records.</strong> The source permission record and a comparison of claim revisions, drafts and permitted uses. <a href="#doc-docs--bring-your-data___input-map">Field map</a> · <a href="https://github.com/ai-gtm-co/reply-desk">Next review</a></p>
+<p>From this checkout, use Python 3.12. Create <code>../packets</code> once in a private folder outside Git. The first command creates a fictional packet. <a href="#doc-docs--agent-run___check-the-packet-before-review">Preflight</a> checks the inputs. The last command checks that the same files reached the decision.</p>
+<pre><code>python -I -B -S agent.py init ../packets/sales-claim-checker
+python -I -B -S agent.py preflight ../packets/sales-claim-checker --save ../sales-claim-checker-ready.json
+python -I -B -S agent.py run ../packets/sales-claim-checker --at 28 --expect ../sales-claim-checker-ready.json --save ../sales-claim-checker-decision.json</code></pre>
+<p><strong>Expected result · <code>HOLD</code>.</strong> Withhold the affected copy and check the remaining permission window before assigning rewrites. A business hold exits with code 3. The sample uses permission tick <code>28</code>. For a real run, replace both clock arguments with the current permission tick.</p>
+<p>For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside <code>sales-claim-checker/</code> are <code>delta.json</code>, <code>source.json</code>.</p>
+<details>
+<summary>Open this review in Revenue desk</summary>
+<p>Use the matching <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md">Revenue Skills installation</a> alongside this checkout. Start here, then switch into the sibling directory.</p>
+<pre><code>cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../sales-claim-checker-cut
+python -I -B -S gtm.py run-all ../sales-claim-checker-cut --exports ../packets --only sales-claim-checker --claim-at 28 --out ../sales-claim-checker-checks
+python -I -B -S gtm.py dashboard ../sales-claim-checker-cut --run ../sales-claim-checker-checks --out ../sales-claim-checker-desk.html</code></pre>
+<p>Open the local HTML file and select <strong>Reviews</strong> for the finding, next step and reviewer. Keep <code>sales-claim-checker-checks/run.json</code> with the source cut. The <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#outbound">complete outbound review</a> requires the other packets too.</p>
+</details>
 <h2 id="doc-readme___use-your-own-data">Use your own data</h2>
 <p>Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.</p>
 <pre><code>python -I -B -S handoff.py --init ../sales-content-review-input
@@ -164,8 +191,14 @@ python -I -B -S review.py examples/editor/source.json examples/editor/delta.json
 <p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
 <p>Before releasing a revised asset, check the channel, market, flight dates and approval in <a href="https://github.com/ai-gtm-co/revenue-skills/tree/main/skills/gtm-creative-clearance">Creative Clearance</a>. Record the new source revision alongside it.</p>
 <h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
-<p>Version 0.3.0. Original material is covered by the <a href="LICENSE">MIT license</a>. See the <a href="NOTICE.md">scope and exclusions</a>. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
-<p><a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p>Version 0.4.0. <a href="LICENSE">MIT license</a> · <a href="#doc-notice">Scope and exclusions</a>. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
+<p><a href="#doc-docs--design--readme">Type and illustration notices</a></p>
+<h2 id="doc-readme___check-a-draft-against-a-buyer-reply">Check a draft against a buyer reply</h2>
+<pre><code>python -I -B -S buyer_claims.py examples/reply/held.json examples/reply/receipt.json examples/reply/message.txt examples/editor --at 2026-12-15T10:10:00Z --tick 24 --brief
+python -I -B -S buyer_claims.py examples/reply/check.json examples/reply/receipt.json examples/reply/message.txt examples/editor --at 2026-12-15T10:10:00Z --tick 24 --brief</code></pre>
+<p>The first <a href="examples/reply/held.json">claim card</a> gives the buyer 41 seats, promises an unregistered upgrade, cites a changed term and uses the message for marketing. Expect HOLD (3). The second limits the review to the requested quote and confirms 14 seats, SSO and two locations against the original bytes. Marketing stays blocked. REVIEW (0) still requires an editor and a separate contact-permission decision.</p>
+<p>Use a verified <a href="https://github.com/ai-gtm-co/reply-desk#start-with-the-actual-reply">Reply Desk receipt</a> and the exact local message. Pin the independently reviewed receipt file digest in the card. Match workspace, case, source and edition. Supply the actual UTC access cut and the separate editorial reference tick. Changed bytes or expired evidence return UNVERIFIED (4).</p>
+<p>List the structured buyer facts and every registered product claim in the intended draft. A missing claim, unsupported value or outstanding editorial change blocks the card. This check cannot discover statements omitted from the card or validate arbitrary copy. Confirm the final wording, current grants, purpose and suppression history yourself. Only use evidence you are permitted to review. Keep drafts, receipts and messages private.</p></article>
 <article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Use your data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
 <p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
 <p><strong>Sales enablement editor</strong> · Route drafts to editors when buyer-facing claims change or lose support.</p>
@@ -271,14 +304,48 @@ python -I -B -S handoff.py --folder ../sales-content-review-input --at 28</code>
 <p>At tick 28 inspect the trial record. It contains a term rewrite and a withheld extension. Move to tick 29 without changing either source file. The command must withhold the list entirely.</p>
 <h2 id="doc-contributing___what-makes-a-useful-report">What makes a useful report</h2>
 <ul><li>Record the version and runtime, the command, and one fictional input that isolates the problem.</li><li>State the decision you expected and the governing rule. Describe the actual result, which field differs and who would act on it.</li><li>Include the smallest proposed correction and an example that should stay unchanged. Preserve the existing terms.</li></ul>
-<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p>
+<h2 id="doc-contributing___report-a-result-you-cannot-explain">Report a result you cannot explain</h2>
+<p>Include the release tag or source revision, runtime version, command with placeholder paths, expected state, actual exit code and a minimal fictional reproduction. Describe the decision that would change. Never attach customer exports, private identifiers, actual messages, access details or screenshots of live records. Follow <a href="#doc-security">the security guide</a> for sensitive reports.</p></article>
 <article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-sales-claim-checker">Safe use of Sales Claim Checker</h1>
 <p>The tool depends on the approved claim comparison and completeness of the dependency map. It cannot read unpublished policy changes or authorize a send. An unavailable source requires a fresh permission decision.</p>
 <p>Run only a trusted local copy. Use small, permitted records in a dedicated folder. Keep the original exports, review notes and any sensitive output outside version control. A random-looking reference can still identify a customer. Do not attach a live file, screenshot, receipt or log to a public report.</p>
 <p>For a sensitive finding, stop using the affected path. Contact the repository owner through an established private channel. Include the affected version, the command with invented filenames and a minimal fictional reproduction. Keep any original evidence under the data owner’s controls.</p>
 <p><a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
 <h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
-<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-notice" tabindex="-1" aria-label="License scope"><h1 id="doc-notice___license-scope">License scope</h1>
+<p>The <a href="LICENSE">MIT License</a> covers the original software, data contracts, instructions, documentation and fictional examples in this edition. Retain the copyright and permission notice with copies or substantial portions of that material. Existing permissions for earlier distributions remain in effect.</p>
+<h2 id="doc-notice___design-and-external-material">Design and external material</h2>
+<p>The MIT grant excludes brand names, marks, logos and original illustrations. Use your own identity and artwork when publishing an adaptation. The calculations, example numbers and underlying code are available under MIT.</p>
+<p>Third-party materials retain their own terms. The typefaces embedded in the design files and offline pages carry the following notices.</p>
+<ul><li><a href="docs/design/geist-OFL.txt">Geist</a></li><li><a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a></li><li><a href="docs/design/newsreader-OFL.txt">Newsreader</a></li></ul>
+<p>External references identify their respective sources. The project does not grant access to a provider or rights in data supplied by an operator. Keep private exports and decisions outside the repository.</p></article>
+<article id="doc-docs--agent-run" tabindex="-1" aria-label="Run sales-claim-checker from an agent"><h1 id="doc-docs--agent-run___run-sales-claim-checker-from-an-agent">Run sales-claim-checker from an agent</h1>
+<p>Use the current permission window. Recheck every dependent draft after a source revision.</p>
+<p>Use Python 3.12 for the wrapper. The review itself requires Python 3.12. Run inside a trusted checkout. Choose a private working directory outside version control for all packets, receipts and reports.</p>
+<pre><code>python -I -B -S agent.py describe
+python -I -B -S agent.py example
+python -I -B -S agent.py init ../packet
+python -I -B -S agent.py preflight ../packet --save ../ready.json --actions ../gaps.csv
+python -I -B -S agent.py run ../packet --at 28 --expect ../ready.json --save ../first.json --actions ../review.csv</code></pre>
+<p>The first run uses fictional records. Replace the entire packet with a consistent export and set the controls in <a href="#doc-docs--bring-your-data">the input guide</a> before making a real comparison. <code>init</code> creates a new folder. It never updates one in place.</p>
+<h2 id="doc-docs--agent-run___check-the-packet-before-review">Check the packet before review</h2>
+<p><code>preflight</code> checks the 2 required files and lists structural problems by expected path. A <code>READY</code> result exits 0. <code>UNVERIFIED</code> exits 4. Correct the issues in <code>gaps.csv</code> and repeat with new output names.</p>
+<p><code>--expect</code> binds the review to those exact files, the tool edition and any mapping. A change requires a new preflight. The fingerprint detects changed bytes. It cannot verify who supplied them, establish consent or grant approval. Use the current permission tick for the actual review. Permission may expire while the evidence files stay unchanged.</p>
+<p>Keep the packet and reports in private folders outside version control. Each output must have a new path. The review checks output paths before writing. Keep <code>ready.json</code> with the resulting decision.</p>
+<h2 id="doc-docs--agent-run___read-the-result">Read the result</h2>
+<p>Read stdout as one JSON object, including on a nonzero exit. <code>describe</code> lists the required files, reviewer and parameters. A completed run puts the original <a href="docs/decision.schema.json">decision</a> under <code>decision</code>. Use <code>decision.facts</code> for calculations, <code>owner</code> and <code>next</code> for the review queue. A setup failure can return a <code>reason</code> without a decision.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>State for a review</th><th>Operator action</th></tr></thead><tbody><tr><td>0</td><td><code>REVIEW</code></td><td>Inspect the evidence with the owner.</td></tr><tr><td>2</td><td><code>INVALID</code></td><td>Repair the input or command.</td></tr><tr><td>3</td><td><code>HOLD</code></td><td>Preserve the hold and assign the next step.</td></tr><tr><td>4</td><td><code>UNVERIFIED</code></td><td>Obtain missing or current evidence.</td></tr></tbody></table></div>
+<p><code>--actions</code> writes a private CSV with the reviewer, reason, next step and <code>ticks_until_expiry</code> when available. It is a work list. It contains no instructions to write back to a CRM. Use new output names each time.</p>
+<h2 id="doc-docs--agent-run___compare-two-reviews">Compare two reviews</h2>
+<p>After a correction, run the same command with a new receipt name and the same scope.</p>
+<pre><code>python -I -B -S agent.py run ../packet --at 28 --save ../second.json
+python -I -B -S agent.py compare ../first.json ../second.json</code></pre>
+<p>Repeat any mapping option on both runs. Compare checks tool, edition, input mode and declared currency. It lists changed facts by field path and gives integer deltas in the original units. Review the period and population yourself. A difference alone cannot establish what caused it.</p>
+<p><a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md">Run connected reviews</a> with the <code>outbound</code> route in Revenue Skills. All steps are local and require human review.</p>
+<h2 id="doc-docs--agent-run___what-the-input-check-proves">What the input check proves</h2>
+<p>READY covers the listed paths, file structure and reviewed header map. The receipt identifies the bytes checked. It cannot tell whether a report filter omitted a page, an ID list came from the same export or the right person approved a change. Compare scope, cutoff, currencies and membership against a separate source. Keep the operator decision and any write approval separate.</p></article></main></div>
 <script>
 const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
 const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')

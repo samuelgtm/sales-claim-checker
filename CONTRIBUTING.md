@@ -13,3 +13,7 @@ At tick 28 inspect the trial record. It contains a term rewrite and a withheld e
 - Include the smallest proposed correction and an example that should stay unchanged. Preserve the existing terms.
 
 [Safe use](SECURITY.md) · [Overview](README.md)
+
+## Report a result you cannot explain
+
+Include the release tag or source revision, runtime version, command with placeholder paths, expected state, actual exit code and a minimal fictional reproduction. Describe the decision that would change. Never attach customer exports, private identifiers, actual messages, access details or screenshots of live records. Follow [the security guide](SECURITY.md) for sensitive reports.

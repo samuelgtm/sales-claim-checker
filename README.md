@@ -5,6 +5,12 @@
 
 **Find which drafts become unsafe when a source changes.** A revised offer can affect a campaign headline, a proposal and a seller’s follow-up differently. Trace every registered use of the claim before the next send.
 
+```sh
+python -I -B -S handoff.py --example --brief
+```
+
+**HOLD (3).** Four drafts depend on the source. One needs rewriting, one needs a comparison, one must be withheld and one can be relinked. Run locally with Python 3.12.
+
 [Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Source format](examples/editor/source.json) &nbsp; · &nbsp; [Review rules](sales_content_review/route.py)
@@ -152,7 +158,7 @@ Before releasing a revised asset, check the channel, market, flight dates and ap
 
 ## Scope and feedback
 
-Version 0.3.0. Original material is covered by the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). After extraction, open [Handbook.html](Handbook.html) to search the guides offline. On GitHub the HTML links display source code. [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
+Version 0.4.0. [MIT license](LICENSE) · [Scope and exclusions](NOTICE.md). After extraction, open [Handbook.html](Handbook.html) to search the guides offline. On GitHub the HTML links display source code. [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
 
